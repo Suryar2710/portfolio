@@ -41,7 +41,7 @@ class Particle {
     draw() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(96, 165, 250, ${this.opacity})`;
+        ctx.fillStyle = `rgba(37, 99, 235, ${this.opacity * 0.6})`;
         ctx.fill();
     }
 }
@@ -64,8 +64,7 @@ function connectParticles() {
             if (distance < 150) {
                 const opacity = (1 - distance / 150) * 0.15;
                 ctx.beginPath();
-                ctx.strokeStyle = `rgba(59, 130, 246, ${opacity})`;
-                ctx.lineWidth = 0.5;
+                ctx.strokeStyle = `rgba(37, 99, 235, ${opacity * 0.4})`;                ctx.lineWidth = 0.5;
                 ctx.moveTo(particles[i].x, particles[i].y);
                 ctx.lineTo(particles[j].x, particles[j].y);
                 ctx.stroke();
@@ -90,11 +89,11 @@ animateParticles();
 // ========== Typewriter Effect ==========
 const typewriterEl = document.getElementById('typewriter');
 const phrases = [
-    'predictive models that forecast the future',
-    'pipelines that scale to millions of records',
-    'dashboards executives actually love',
-    'AI systems that think alongside you',
-    'analytics that answer "why", not just "what"'
+    'predictive models that ship to prod',
+    'RAG pipelines for intelligent search',
+    'NL-to-SQL analytics agents',
+    'end-to-end ML systems',
+    'dashboards that drive decisions'
 ];
 
 let phraseIndex = 0;
