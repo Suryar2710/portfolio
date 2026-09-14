@@ -89,11 +89,11 @@ animateParticles();
 // ========== Typewriter Effect ==========
 const typewriterEl = document.getElementById('typewriter');
 const phrases = [
+    'AI agents that analyze real-world data',
     'predictive models that ship to prod',
     'RAG pipelines for intelligent search',
     'NL-to-SQL analytics agents',
-    'end-to-end ML systems',
-    'dashboards that drive decisions'
+    'end-to-end ML systems on AWS'
 ];
 
 let phraseIndex = 0;
