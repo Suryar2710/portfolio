@@ -1,655 +1,399 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gnana Surya Teja Reddy | Data Scientist</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <title>Gnana Surya Teja Reddy | Data Scientist &amp; Analytics Engineer</title>
+    <meta name="description" content="Portfolio of Gnana Surya Teja Reddy: data scientist and analytics engineer building geospatial ML, NL-to-SQL agents and governed analytics warehouses. Member of Technical Staff at General Intent.">
+    <meta name="theme-color" content="#0a0d14">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    </script>
 </head>
 <body>
-    <!-- Particle Canvas Background -->
-    <canvas id="particles"></canvas>
+    <div class="progress" id="progress"></div>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="grain" aria-hidden="true"></div>
 
     <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#hero" class="nav-logo">
-                <span class="logo-bracket">&lt;</span>Surya Reddy<span class="logo-bracket">/&gt;</span>
-            </a>
+    <header class="nav-wrap">
+        <nav class="nav" id="nav">
+            <a href="#top" class="nav-logo" aria-label="Home">S<span>.</span></a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme"><i class="fas fa-moon"></i></button>
+            <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+        </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <p class="hero-greeting animate-in">Hey there, glad you stopped by.</p>
-                <h1 class="hero-name animate-in">I'm Surya.</h1>
-                <div class="hero-tagline animate-in">
-                    <p class="hero-hook">I turn messy data into stories that drive decisions.</p>
-                </div>
-                <div class="hero-title-wrapper animate-in">
-                    <span class="hero-title-prefix">Currently building</span>
-                    <span class="typewriter" id="typewriter"></span>
-                    <span class="cursor">|</span>
-                </div>
-                <p class="hero-subtitle animate-in">Data Scientist with a foundation in statistics, machine learning, and applied NLP/LLM systems. I translate ambiguous business questions into hypothesis-tested, data-driven recommendations.</p>
-                <div class="hero-cta animate-in">
-                    <a href="#contact" class="btn btn-primary">
-                        <span>Let's Connect</span>
-                        <i class="fas fa-handshake"></i>
-                    </a>
-                    <a href="#projects" class="btn btn-secondary">
-                        <span>See What I've Built</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-                <p class="hero-warmth animate-in">Thanks for landing here, hope you're having a great day. Stick around, I think you'll find something interesting.</p>
-            </div>
-            <div class="hero-image animate-in">
-                <div class="image-container">
-                    <div class="image-glow"></div>
-                    <img src="assets/profile.jpg" alt="Surya Teja Reddy" class="profile-photo" onerror="this.style.display='none'; this.parentElement.querySelector('.image-border').style.background='var(--gradient-1)';">
-                    <div class="image-border"></div>
-                </div>
-                <div class="floating-badge badge-1">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Analytics</span>
-                </div>
-                <div class="floating-badge badge-2">
-                    <i class="fas fa-brain"></i>
-                    <span>ML/AI</span>
-                </div>
-                <div class="floating-badge badge-3">
-                    <i class="fas fa-database"></i>
-                    <span>Data Eng</span>
-                </div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="mouse">
-                <div class="wheel"></div>
-            </div>
-            <span>Scroll Down</span>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="section about" id="about">
-        <div class="container">
-            <h2 class="section-title reveal">
-                <span class="title-number">01.</span> About Me
-            </h2>
-            <div class="about-content">
-                <div class="about-text reveal">
-                    <p class="about-highlight">
-                        I don't just analyze data. I interrogate it until it confesses the story hiding in the noise.
+    <main id="top">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="wrap hero-grid">
+                <div class="hero-copy">
+                    <div class="status-row reveal">
+                        <span class="status"><span class="pulse"></span>Member of Technical Staff at General Intent</span>
+                    </div>
+                    <h1 class="hero-title reveal">
+                        Hi, I'm <em>Surya</em>.<br>
+                        I turn messy data into <span class="swap"><span class="swap-word" id="swap">decisions</span></span>
+                    </h1>
+                    <p class="hero-lead reveal">
+                        Data scientist and analytics engineer with a background in statistics, machine learning and applied LLM systems. I build the pipelines, models and agents that turn ambiguous questions into answers people can act on.
                     </p>
-                    <p>
-                        Data Scientist with a foundation in statistics, machine learning, and applied NLP/LLM systems. I'm experienced translating ambiguous business questions into hypothesis-tested, data-driven recommendations across analytics, forecasting, and text-based ML pipelines.
-                    </p>
-                    <p>
-                        I've won hackathons building AI election-intelligence platforms, shipped NL-to-SQL agents that save analysts hours of manual querying, and built end-to-end pipelines processing 650K+ records into executive dashboards. Whether it's predictive modeling, semantic search, or customer segmentation, I bring statistical rigor and engineering muscle to every problem.
-                    </p>
-                    <div class="about-details">
-                        <div class="detail-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Tempe, AZ (Open to Relocation)</span>
-                        </div>
-                        <div class="detail-item">
-                            <i class="fas fa-graduation-cap"></i>
-                            <span>M.S. in Data Science, Analytics and Engineering, ASU</span>
-                        </div>
+                    <div class="hero-cta reveal">
+                        <a href="#work" class="btn btn-primary">See my work <i class="fas fa-arrow-right"></i></a>
+                        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+                    </div>
+                    <div class="hero-meta reveal">
+                        <span><i class="fas fa-location-dot"></i> Tempe, AZ · open to relocation</span>
+                        <span><i class="fas fa-graduation-cap"></i> M.S. Data Science, ASU · 3.93 GPA</span>
                     </div>
                 </div>
-                <div class="about-card reveal">
-                    <div class="card-header">
-                        <div class="terminal-dots">
-                            <span></span><span></span><span></span>
-                        </div>
-                        <span class="card-title">surya_profile.py</span>
-                    </div>
-                    <div class="card-body">
-                        <pre><code><span class="code-keyword">class</span> <span class="code-class">DataScientist</span>:
-    <span class="code-keyword">def</span> <span class="code-func">__init__</span>(self):
-        self.name = <span class="code-string">"Gnana Surya Teja Reddy"</span>
-        self.role = <span class="code-string">"Data Scientist"</span>
-        self.education = <span class="code-string">"MS Data Science @ ASU"</span>
-        self.stack = [
-            <span class="code-string">"Python"</span>, <span class="code-string">"SQL"</span>,
-            <span class="code-string">"C++"</span>, <span class="code-string">"PostgreSQL"</span>
-        ]
-        self.domains = [
-            <span class="code-string">"Predictive Modeling"</span>,
-            <span class="code-string">"NLP &amp; LLM Systems"</span>,
-            <span class="code-string">"End-to-End ML Pipelines"</span>,
-            <span class="code-string">"Analytics &amp; Forecasting"</span>
-        ]
 
-    <span class="code-keyword">def</span> <span class="code-func">solve</span>(self, problem):
-        <span class="code-keyword">return</span> self.deploy(
-            self.model(
-                self.engineer_features(
-                    self.wrangle(problem)
-                )
-            )
-        )</code></pre>
+                <div class="hero-visual reveal">
+                    <div class="portrait">
+                        <img src="assets/profile.jpg" alt="Portrait of Gnana Surya Teja Reddy" width="960" height="1088">
                     </div>
+                    <div class="chip chip-1"><i class="fas fa-database"></i><div><b>2M+</b><span>records ingested</span></div></div>
+                    <div class="chip chip-2"><i class="fas fa-trophy"></i><div><b>3rd place</b><span>AI hackathon</span></div></div>
+                    <div class="chip chip-3"><i class="fas fa-book-open"></i><div><b>IEEE INCOS</b><span>2024 publication</span></div></div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Experience Section -->
-    <section class="section experience" id="experience">
-        <div class="container">
-            <h2 class="section-title reveal">
-                <span class="title-number">02.</span> Experience
-            </h2>
-            <div class="timeline">
-                <div class="timeline-item reveal">
-                    <div class="timeline-marker">
-                        <i class="fas fa-briefcase"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>Data Scientist (Remote)</h3>
-                            <span class="timeline-company">Integrated Travel</span>
-                            <span class="timeline-meta">
-                                <i class="fas fa-calendar"></i> Jul 2026 – Present
-                                <i class="fas fa-location-dot"></i> Remote
-                            </span>
+            <div class="marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span>Python</span><span>SQL</span><span>dbt</span><span>Snowflake</span><span>PostgreSQL</span><span>AWS</span><span>PyTorch</span><span>LangGraph</span><span>FastAPI</span><span>Power BI</span><span>Tableau</span><span>Airflow</span><span>Docker</span><span>Prophet</span>
+                    <span>Python</span><span>SQL</span><span>dbt</span><span>Snowflake</span><span>PostgreSQL</span><span>AWS</span><span>PyTorch</span><span>LangGraph</span><span>FastAPI</span><span>Power BI</span><span>Tableau</span><span>Airflow</span><span>Docker</span><span>Prophet</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <span class="eyebrow">01 · About</span>
+                    <h2>Rigor from <em>statistics</em>,<br>speed from engineering.</h2>
+                </header>
+
+                <div class="bento">
+                    <article class="card bento-text spot reveal">
+                        <p class="lead">I don't just analyze data. I interrogate it until it confesses the story hiding in the noise.</p>
+                        <p>I translate ambiguous business questions into hypothesis-tested recommendations across analytics, forecasting and text-based ML. I've placed at a hackathon with an AI news-credibility platform, shipped NL-to-SQL agents that save analysts hours of manual querying, and built end-to-end pipelines that turn 650K+ records into executive dashboards.</p>
+                        <p>Today I'm a Member of Technical Staff at General Intent, working on the prediction, planning and agent systems behind u.u.</p>
+                    </article>
+
+                    <article class="card stat spot reveal">
+                        <span class="stat-num" data-count="650" data-suffix="K+">650K+</span>
+                        <span class="stat-label">records modeled into a governed warehouse</span>
+                    </article>
+                    <article class="card stat spot reveal">
+                        <span class="stat-num" data-count="3.93" data-decimals="2">3.93</span>
+                        <span class="stat-label">GPA, M.S. Data Science at ASU</span>
+                    </article>
+
+                    <article class="card code-card reveal">
+                        <div class="code-bar"><span></span><span></span><span></span><em>surya.py</em></div>
+<pre><code><span class="k">class</span> <span class="c">Surya</span>:
+    role    = <span class="s">"Data Scientist · Analytics Eng."</span>
+    now     = [<span class="s">"General Intent"</span>, <span class="s">"Integrated Travel"</span>]
+    stack   = [<span class="s">"Python"</span>, <span class="s">"SQL"</span>, <span class="s">"dbt"</span>, <span class="s">"AWS"</span>]
+    focus   = [<span class="s">"geospatial ML"</span>, <span class="s">"LLM agents"</span>,
+               <span class="s">"analytics warehouses"</span>]
+
+    <span class="k">def</span> <span class="f">solve</span>(self, problem):
+        <span class="k">return</span> self.ship(self.model(self.wrangle(problem)))</code></pre>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="section" id="experience">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <span class="eyebrow">02 · Experience</span>
+                    <h2>Where I've been <em>building</em>.</h2>
+                </header>
+
+                <!-- Featured: General Intent -->
+                <article class="card gi spot reveal">
+                    <div class="gi-glow" aria-hidden="true"></div>
+                    <div class="gi-top">
+                        <div>
+                            <span class="badge badge-live"><span class="pulse"></span>Current role</span>
+                            <h3>Member of Technical Staff</h3>
+                            <p class="gi-co">General Intent <span>· u.u</span></p>
                         </div>
-                        <ul class="timeline-details">
-                            <li>Engineered a geospatial data science framework spanning <strong>10–12 large-scale datasets</strong> including Canadian Census demographics, highway traffic, rail/road networks, GTFS transit feeds, and OpenStreetMap</li>
-                            <li>Built automated data ingestion and preprocessing pipelines to clean, standardize, and consolidate multi-source geospatial and demographic datasets</li>
-                            <li>Engineered spatial features and integrated <strong>neural network models</strong> for population demand forecasting, transportation accessibility, and transit connectivity</li>
-                            <li>Applied statistical analysis, ML, GIS, and optimization techniques to evaluate and prioritize candidate passenger rail station locations</li>
-                            <li>Developed an explainable <strong>decision-support dashboard</strong> to communicate model-driven station-siting recommendations to stakeholders</li>
+                        <span class="gi-date"><i class="fas fa-calendar"></i> Sep 2026 – Present</span>
+                    </div>
+
+                    <p class="gi-tag">
+                        future you is a <span class="strike">stranger</span> <em class="bff">best friend</em>
+                    </p>
+                    <p class="gi-sub">u.u lets you text your future self about the big stuff and the everyday stuff, and it texts back on your phone.</p>
+
+                    <ul class="gi-grid">
+                        <li><i class="fas fa-chart-line"></i><div><b>Prediction evaluation</b><span>Measuring how well the product's predictions hold up against what actually happens.</span></div></li>
+                        <li><i class="fas fa-route"></i><div><b>Goal planning &amp; pace engine</b><span>Turning a goal into a plan, and tracking whether you're ahead of or behind pace.</span></div></li>
+                        <li><i class="fas fa-user-group"></i><div><b>Connections &amp; shared goals</b><span>Features that let people work toward goals together.</span></div></li>
+                        <li><i class="fas fa-robot"></i><div><b>Agents &amp; automation</b><span>Agentic workflows that take routine work off the team and the user.</span></div></li>
+                    </ul>
+                </article>
+
+                <div class="timeline">
+                    <article class="tl-item reveal">
+                        <div class="tl-dot"></div>
+                        <div class="card tl-card spot">
+                            <div class="tl-head">
+                                <div>
+                                    <h3>Data Scientist</h3>
+                                    <p class="tl-co">Integrated Travel <span>· Remote</span></p>
+                                </div>
+                                <span class="tl-date">Jul 2026 – Present</span>
+                            </div>
+                            <ul>
+                                <li>Engineered a geospatial data science framework across <b>10–12 large datasets</b>: Canadian Census demographics, highway traffic, rail and road networks, GTFS transit feeds and OpenStreetMap.</li>
+                                <li>Built automated ingestion and preprocessing pipelines to clean, standardize and consolidate multi-source geospatial and demographic data.</li>
+                                <li>Engineered spatial features and integrated <b>neural network models</b> for population demand forecasting, accessibility and transit connectivity.</li>
+                                <li>Applied statistics, ML, GIS and optimization to evaluate and rank candidate passenger rail station locations, and shipped an explainable <b>decision-support dashboard</b> for stakeholders.</li>
+                            </ul>
+                            <div class="tags"><span>Geospatial ML</span><span>Neural Networks</span><span>GIS</span><span>GTFS</span><span>Python</span></div>
+                        </div>
+                    </article>
+
+                    <article class="tl-item reveal">
+                        <div class="tl-dot"></div>
+                        <div class="card tl-card spot">
+                            <div class="tl-head">
+                                <div>
+                                    <h3>Data Science &amp; Analytics Intern</h3>
+                                    <p class="tl-co">Techlance Solutions India <span>· Hyderabad</span></p>
+                                </div>
+                                <span class="tl-date">Dec 2023 – May 2024</span>
+                            </div>
+                            <ul>
+                                <li>Delivered a <b>data-backed go/no-go recommendation</b> for a quick-commerce grocery launch, benchmarked against Swiggy Instamart, Blinkit, Zepto and BigBasket.</li>
+                                <li>Built demand-forecasting models across <b>10+ relational datasets</b> with advanced SQL to size the addressable market and projected order volume.</li>
+                                <li>Defined <b>20+ profitability metrics</b> (CAC, delivery-time benchmarks, unit economics) to turn market research into a measurable business case.</li>
+                                <li>Cut manual data prep by <b>40%</b> by automating Python/SQL ETL over 500K+ records, and validated assumptions with t-tests and chi-square tests.</li>
+                            </ul>
+                            <div class="tags"><span>Python</span><span>SQL</span><span>ETL</span><span>Hypothesis Testing</span><span>Forecasting</span></div>
+                        </div>
+                    </article>
+
+                    <article class="tl-item reveal">
+                        <div class="tl-dot"></div>
+                        <div class="card tl-card spot">
+                            <div class="tl-head">
+                                <div>
+                                    <h3>Student Director</h3>
+                                    <p class="tl-co">SRM Data Science Community <span>· Chennai</span></p>
+                                </div>
+                                <span class="tl-date">Aug 2022 – Apr 2023</span>
+                            </div>
+                            <ul>
+                                <li>Led a team of <b>50+ students</b>, running the community's technical education and events.</li>
+                                <li>Taught Python and machine learning through hands-on sessions, and organized hackathons, workshops and sponsor-funded events.</li>
+                            </ul>
+                            <div class="tags"><span>Leadership</span><span>Teaching</span><span>Events</span></div>
+                        </div>
+                    </article>
+
+                    <article class="tl-item reveal">
+                        <div class="tl-dot"></div>
+                        <div class="card tl-card spot">
+                            <div class="tl-head">
+                                <div>
+                                    <h3>Corporate Head</h3>
+                                    <p class="tl-co">SRM Directorate of Alumni Affairs <span>· Chennai</span></p>
+                                </div>
+                                <span class="tl-date">May 2022 – Apr 2023</span>
+                            </div>
+                            <ul>
+                                <li>Led <b>30+ members</b> across departments to deliver alumni engagement initiatives.</li>
+                                <li>Hosted alumni talks and networking events and managed outreach to industry professionals and past graduates.</li>
+                            </ul>
+                            <div class="tags"><span>Leadership</span><span>Communication</span><span>Outreach</span></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK -->
+        <section class="section" id="work">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <span class="eyebrow">03 · Selected work</span>
+                    <h2>Things I've <em>shipped</em>.</h2>
+                </header>
+
+                <div class="projects">
+                    <!-- Drug safety -->
+                    <article class="card proj proj-feature spot reveal">
+                        <div class="proj-top">
+                            <span class="proj-icon"><i class="fas fa-pills"></i></span>
+                            <span class="badge">Latest build</span>
+                            <div class="proj-links">
+                                <a href="https://github.com/Suryar2710/Healthcare-Drug-Safety-Agent" target="_blank" rel="noopener" aria-label="Drug Safety Agent on GitHub"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <h3>Healthcare Drug Safety Signal Detection Agent</h3>
+                        <p>A natural-language analytics platform on real FDA adverse event data (FAERS). It ingests ~2M raw records into a governed warehouse, runs PRR, ROR and chi-square disproportionality analysis across <b>45,178 drug-event pairs</b>, and lets users interrogate the results through a SELECT-only, 3-tool generative AI agent. Deployed as a live API on AWS ECS Fargate, with Power BI dashboards and Prophet forecasts.</p>
+                        <div class="metrics">
+                            <div><b>127K+</b><span>deduplicated patient reports</span></div>
+                            <div><b>670×</b><span>faster bulk ingestion</span></div>
+                            <div><b>27/27</b><span>correct tool routing</span></div>
+                        </div>
+                        <div class="tags"><span>Python</span><span>PostgreSQL</span><span>Snowflake</span><span>dbt</span><span>AWS ECS Fargate</span><span>FastAPI</span><span>Power BI</span><span>Prophet</span></div>
+                    </article>
+
+                    <!-- Recruiting -->
+                    <article class="card proj spot reveal">
+                        <div class="proj-top">
+                            <span class="proj-icon"><i class="fas fa-users-gear"></i></span>
+                            <div class="proj-links">
+                                <a href="https://recruiting-intelligence-platform.streamlit.app" target="_blank" rel="noopener" aria-label="Live demo"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <a href="https://github.com/Suryar2710/Recruiting-Intelligence-Platform" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <h3>Analytics &amp; Recruiting Intelligence Platform</h3>
+                        <p>650K+ recruiting records modeled into a PostgreSQL/dbt warehouse tracking 25+ KPIs, guarded by 50+ Great Expectations tests. Eight Power BI dashboards, an NL-to-SQL copilot, and three trained classification models for time-to-fill risk, candidate drop-off and offer decline.</p>
+                        <div class="tags"><span>dbt</span><span>PostgreSQL</span><span>Power BI</span><span>FastAPI</span><span>scikit-learn</span><span>GitHub Actions</span></div>
+                    </article>
+
+                    <!-- Elecia -->
+                    <article class="card proj spot reveal">
+                        <div class="proj-top">
+                            <span class="proj-icon"><i class="fas fa-landmark"></i></span>
+                            <span class="badge badge-gold">🏆 3rd place, hackathon</span>
+                            <div class="proj-links">
+                                <a href="https://github.com/Suryar2710/Elecia-AI" target="_blank" rel="noopener" aria-label="Elecia AI on GitHub"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <h3>Elecia AI: News Credibility Dashboard</h3>
+                        <p>Checks how relevant and credible an online news article is by cross-examining multiple AI models (Perplexity, Grok and OpenAI). Users get a 0–100 confidence score and the sources the models relied on, all in one dashboard.</p>
+                        <div class="tags"><span>Python</span><span>Multi-LLM</span><span>Perplexity</span><span>Grok</span><span>OpenAI</span></div>
+                    </article>
+
+                    <!-- CV -->
+                    <article class="card proj spot reveal">
+                        <div class="proj-top">
+                            <span class="proj-icon"><i class="fas fa-eye"></i></span>
+                            <span class="badge">IEEE INCOS 2024</span>
+                            <div class="proj-links">
+                                <a href="https://github.com/Suryar2710" target="_blank" rel="noopener" aria-label="GitHub profile"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <h3>Computer Vision Projects</h3>
+                        <p>Cotton and tomato leaf disease classification with ResNet50 and VGG16, published at IEEE INCOS 2024. Also a YOLOv5 vehicle damage detector for insurance use cases, and an OpenCV/YOLOv5 number plate detector.</p>
+                        <div class="tags"><span>PyTorch</span><span>ResNet50</span><span>VGG16</span><span>YOLOv5</span><span>OpenCV</span></div>
+                    </article>
+
+                    <!-- Reviews -->
+                    <article class="card proj spot reveal">
+                        <div class="proj-top">
+                            <span class="proj-icon"><i class="fas fa-star-half-stroke"></i></span>
+                            <div class="proj-links">
+                                <a href="https://github.com/Suryar2710" target="_blank" rel="noopener" aria-label="GitHub profile"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <h3>Customer Review Intelligence Platform</h3>
+                        <p>NLP over 12,500+ Amazon reviews across 1,300+ products and 650+ brands to surface product-quality drivers on 8 dimensions, with a RAG pipeline over 3,100+ semantic review chunks for evidence-backed recommendations.</p>
+                        <div class="tags"><span>NLP</span><span>RAG</span><span>FAISS</span><span>FastAPI</span><span>Recharts</span></div>
+                    </article>
+
+                    <!-- Exec dashboard -->
+                    <article class="card proj spot reveal">
+                        <div class="proj-top">
+                            <span class="proj-icon"><i class="fas fa-chart-line"></i></span>
+                            <div class="proj-links">
+                                <a href="https://github.com/Suryar2710" target="_blank" rel="noopener" aria-label="GitHub profile"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <h3>Executive Business Performance Dashboard</h3>
+                        <p>Six interactive Tableau dashboards tracking 18+ KPIs over a 1M+ record transactional dataset, with RFM and cohort analysis to spot high-value and at-risk customer segments. Cut executive report-prep time by about 60%.</p>
+                        <div class="tags"><span>Tableau</span><span>SQL</span><span>PostgreSQL</span><span>RFM</span><span>Cohorts</span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="section" id="skills">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <span class="eyebrow">04 · Toolkit</span>
+                    <h2>What I <em>work with</em>.</h2>
+                </header>
+
+                <div class="skills">
+                    <article class="card skill spot reveal">
+                        <h3><i class="fas fa-code"></i> Languages &amp; data</h3>
+                        <div class="pills"><span>Python</span><span>SQL</span><span>R</span><span>Java</span><span>C / C++</span><span>PostgreSQL</span><span>Snowflake</span><span>Oracle</span></div>
+                    </article>
+                    <article class="card skill spot reveal">
+                        <h3><i class="fas fa-brain"></i> ML &amp; statistics</h3>
+                        <div class="pills"><span>scikit-learn</span><span>PyTorch</span><span>TensorFlow</span><span>Time series</span><span>Hypothesis &amp; A/B testing</span><span>Feature engineering</span><span>CNNs</span><span>Clustering</span></div>
+                    </article>
+                    <article class="card skill spot reveal">
+                        <h3><i class="fas fa-robot"></i> LLMs &amp; agents</h3>
+                        <div class="pills"><span>RAG</span><span>LangChain</span><span>LangGraph</span><span>NL-to-SQL agents</span><span>FAISS</span><span>Prompt engineering</span></div>
+                    </article>
+                    <article class="card skill spot reveal">
+                        <h3><i class="fas fa-gears"></i> Data engineering</h3>
+                        <div class="pills"><span>dbt</span><span>Airflow</span><span>Spark</span><span>Great Expectations</span><span>Docker</span><span>FastAPI</span><span>GitHub Actions</span><span>AWS</span><span>GCP</span></div>
+                    </article>
+                    <article class="card skill spot reveal">
+                        <h3><i class="fas fa-chart-pie"></i> BI &amp; visualization</h3>
+                        <div class="pills"><span>Power BI</span><span>Tableau</span><span>Looker Studio</span><span>Streamlit</span><span>Matplotlib</span><span>Seaborn</span><span>Excel</span></div>
+                    </article>
+                    <article class="card skill spot reveal">
+                        <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                        <ul class="edu">
+                            <li><b>M.S. Data Science, Analytics &amp; Engineering</b><span>Arizona State University · 2024–2026 · 3.93 GPA</span></li>
+                            <li><b>B.Tech Computer Science (AI/ML)</b><span>SRM Institute of Science and Technology · 2020–2024 · 3.90 GPA</span></li>
                         </ul>
-                        <div class="timeline-tags">
-                            <span class="tag">Geospatial ML</span>
-                            <span class="tag">Neural Networks</span>
-                            <span class="tag">GIS</span>
-                            <span class="tag">Python</span>
-                            <span class="tag">GTFS</span>
-                            <span class="tag">Decision Support</span>
-                        </div>
-                    </div>
+                    </article>
                 </div>
+            </div>
+        </section>
 
-                <div class="timeline-item reveal">
-                    <div class="timeline-marker">
-                        <i class="fas fa-briefcase"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>Data Science and Analytics Intern</h3>
-                            <span class="timeline-company">Techlance Solutions India Pvt. Ltd.</span>
-                            <span class="timeline-meta">
-                                <i class="fas fa-calendar"></i> Dec 2023 – May 2024
-                                <i class="fas fa-location-dot"></i> Hyderabad, India
-                            </span>
-                        </div>
-                        <ul class="timeline-details">
-                            <li>Delivered a <strong>data-backed go/no-go recommendation</strong> to client leadership by evaluating a quick-commerce grocery app launch against Swiggy Instamart, Blinkit, Zepto, and BigBasket</li>
-                            <li>Built demand-forecasting models across <strong>10+ relational datasets</strong> using advanced SQL to quantify addressable market size and projected order volume</li>
-                            <li>Defined <strong>20+ profitability metrics</strong> including CAC, delivery-time benchmarks, and unit economics to convert market research into a measurable business case</li>
-                            <li>Cut manual data-prep effort <strong>40%</strong> by automating Python/SQL ETL pipelines that consolidated 500K+ records</li>
-                            <li>Ran t-tests and chi-square tests to validate assumptions on competitor pricing, delivery speed, and customer behavior</li>
-                        </ul>
-                        <div class="timeline-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">SQL</span>
-                            <span class="tag">ETL</span>
-                            <span class="tag">Hypothesis Testing</span>
-                            <span class="tag">Demand Forecasting</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal">
-                    <div class="timeline-marker">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>Student Director</h3>
-                            <span class="timeline-company">Data Science Community, SRM</span>
-                            <span class="timeline-meta">
-                                <i class="fas fa-calendar"></i> Aug 2022 – Apr 2023
-                                <i class="fas fa-location-dot"></i> Chennai, India
-                            </span>
-                        </div>
-                        <ul class="timeline-details">
-                            <li>Led a team of <strong>50+ students</strong>, driving the community's technical education and event initiatives</li>
-                            <li>Taught and mentored students in <strong>Python and Machine Learning</strong> through hands-on sessions and structured curriculum</li>
-                            <li>Organized <strong>hackathons, workshops, and technical events</strong>, growing engagement and hands-on learning across the community</li>
-                            <li>Secured <strong>sponsorships</strong> and coordinated logistics to successfully fund and execute large-scale events</li>
-                        </ul>
-                        <div class="timeline-tags">
-                            <span class="tag">Leadership</span>
-                            <span class="tag">Teaching</span>
-                            <span class="tag">Python</span>
-                            <span class="tag">Machine Learning</span>
-                            <span class="tag">Event Management</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal">
-                    <div class="timeline-marker">
-                        <i class="fas fa-handshake"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>Corporate Head</h3>
-                            <span class="timeline-company">Directorate of Alumni Affairs, SRM</span>
-                            <span class="timeline-meta">
-                                <i class="fas fa-calendar"></i> May 2022 – Apr 2023
-                                <i class="fas fa-location-dot"></i> Chennai, India
-                            </span>
-                        </div>
-                        <ul class="timeline-details">
-                            <li>Led a team of <strong>30+ members</strong>, coordinating across departments to deliver alumni engagement initiatives</li>
-                            <li>Organized and hosted <strong>alumni talks and networking events</strong>, strengthening connections between students and graduates</li>
-                            <li>Managed <strong>alumni communications and outreach</strong>, building relationships with industry professionals and past graduates</li>
-                            <li>Coordinated cross-team logistics to ensure smooth execution of large-scale institutional events</li>
-                        </ul>
-                        <div class="timeline-tags">
-                            <span class="tag">Leadership</span>
-                            <span class="tag">Communication</span>
-                            <span class="tag">Event Hosting</span>
-                            <span class="tag">Team Coordination</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal">
-                    <div class="timeline-marker">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>M.S. in Data Science, Analytics and Engineering</h3>
-                            <span class="timeline-company">Arizona State University</span>
-                            <span class="timeline-meta">
-                                <i class="fas fa-calendar"></i> Aug 2024 – May 2026
-                                <i class="fas fa-location-dot"></i> Tempe, AZ
-                            </span>
-                        </div>
-                        <ul class="timeline-details">
-                            <li>GPA: <strong>3.93/4.00</strong></li>
-                            <li>Coursework: Statistical Machine Learning, Data Processing at Scale, Big Data Analytics (Databricks, PySpark), Time Series Forecasting, Data Mining, Data Visualization</li>
-                        </ul>
-                        <div class="timeline-tags">
-                            <span class="tag">Machine Learning</span>
-                            <span class="tag">Big Data</span>
-                            <span class="tag">PySpark</span>
-                            <span class="tag">Time Series</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal">
-                    <div class="timeline-marker">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>B.Tech in Computer Science (AI/ML)</h3>
-                            <span class="timeline-company">SRM Institute of Science and Technology</span>
-                            <span class="timeline-meta">
-                                <i class="fas fa-calendar"></i> Sep 2020 – May 2024
-                                <i class="fas fa-location-dot"></i> Chennai, India
-                            </span>
-                        </div>
-                        <ul class="timeline-details">
-                            <li>GPA: <strong>3.90/4.00</strong></li>
-                            <li>Coursework: Database Management Systems, Digital Image Processing, Software Engineering, Operating Systems</li>
-                        </ul>
-                        <div class="timeline-tags">
-                            <span class="tag">AI/ML</span>
-                            <span class="tag">DBMS</span>
-                            <span class="tag">Image Processing</span>
-                        </div>
+        <!-- CONTACT -->
+        <section class="section" id="contact">
+            <div class="wrap">
+                <div class="contact card reveal">
+                    <div class="contact-glow" aria-hidden="true"></div>
+                    <span class="eyebrow">05 · Contact</span>
+                    <h2>Let's build something <em>useful</em>.</h2>
+                    <p>I'm open to data science, analytics engineering and BI roles. If you have a question, a project, or just want to say hi, my inbox is open.</p>
+                    <a href="mailto:suryatejarg@gmail.com" class="btn btn-primary btn-lg">suryatejarg@gmail.com <i class="fas fa-paper-plane"></i></a>
+                    <div class="contact-links">
+                        <a href="https://www.linkedin.com/in/gnana-surya-teja-reddy/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                        <a href="https://github.com/Suryar2710" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="tel:+12272412354"><i class="fas fa-phone"></i> (227) 241-2354</a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Projects Section -->
-    <section class="section projects" id="projects">
-        <div class="container">
-            <h2 class="section-title reveal">
-                <span class="title-number">03.</span> Featured Projects
-            </h2>
-            <div class="projects-grid">
-                <!-- Project: Drug Safety Signal Detection Agent -->
-                <div class="project-card reveal">
-                    <div class="project-card-header">
-                        <div class="project-icon">
-                            <i class="fas fa-pills"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Suryar2710/Healthcare-Drug-Safety-Agent" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="project-title">Drug Safety Signal Detection Agent</h3>
-                    <p class="project-badge">Latest Build</p>
-                    <p class="project-description">
-                        A natural language analytics platform on real FDA adverse event data (FAERS), combining pharmacovigilance methodology with a generative AI chat interface and a live BI dashboard. Ingests ~2M raw records into a governed warehouse, running PRR, ROR, and chi-square disproportionality analysis across 45,178 drug-event pairs to flag statistically significant safety signals.
-                    </p>
-                    <div class="project-highlights">
-                        <span class="highlight"><i class="fas fa-database"></i> 127K+ Patient Reports</span>
-                        <span class="highlight"><i class="fas fa-bolt"></i> 670x Faster Ingestion</span>
-                        <span class="highlight"><i class="fas fa-robot"></i> 27/27 Agent Accuracy</span>
-                    </div>
-                    <div class="project-tech">
-                        <span>Python</span>
-                        <span>PostgreSQL</span>
-                        <span>dbt</span>
-                        <span>AWS ECS Fargate</span>
-                        <span>FastAPI</span>
-                        <span>Streamlit</span>
-                        <span>Power BI</span>
-                        <span>Prophet</span>
-                    </div>
-                </div>
-
-                <!-- Project 1 -->
-                <div class="project-card reveal">
-                    <div class="project-card-header">
-                        <div class="project-icon">
-                            <i class="fas fa-landmark"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Suryar2710" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="project-title">Elecia: AI Election Assistant</h3>
-                    <p class="project-badge">🏆 3rd Place, Hackathon</p>
-                    <p class="project-description">
-                        Built an AI-powered election information-intelligence platform that analyzes large-scale news through automated NLP pipelines. Features a transparent 0-100 credibility scoring framework and semantic RAG for evidence-backed answers.
-                    </p>
-                    <div class="project-highlights">
-                        <span class="highlight"><i class="fas fa-trophy"></i> 3rd Place, Hackathon</span>
-                        <span class="highlight"><i class="fas fa-brain"></i> Semantic RAG</span>
-                        <span class="highlight"><i class="fas fa-shield-halved"></i> Credibility Scoring</span>
-                    </div>
-                    <div class="project-tech">
-                        <span>Python</span>
-                        <span>FastAPI</span>
-                        <span>PostgreSQL</span>
-                        <span>LangChain</span>
-                        <span>FAISS</span>
-                        <span>Llama 3</span>
-                        <span>Docker</span>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="project-card reveal">
-                    <div class="project-card-header">
-                        <div class="project-icon">
-                            <i class="fas fa-users-gear"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Suryar2710" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="project-title">Analytics & Recruiting Intelligence Platform</h3>
-                    <p class="project-description">
-                        Modeled 650K+ recruiting records into a PostgreSQL/dbt warehouse enabling tracking of 25+ KPIs. Delivered 8 Power BI dashboards and built a FastAPI analytics copilot (Llama 3 + SQL agents) that converts natural-language questions into SQL.
-                    </p>
-                    <div class="project-highlights">
-                        <span class="highlight"><i class="fas fa-chart-bar"></i> 25+ KPIs</span>
-                        <span class="highlight"><i class="fas fa-shield-check"></i> 50+ Quality Tests</span>
-                        <span class="highlight"><i class="fas fa-robot"></i> NL-to-SQL Agent</span>
-                    </div>
-                    <div class="project-tech">
-                        <span>Python</span>
-                        <span>PostgreSQL</span>
-                        <span>dbt</span>
-                        <span>FastAPI</span>
-                        <span>Power BI</span>
-                        <span>Llama 3</span>
-                        <span>GitHub Actions</span>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="project-card reveal">
-                    <div class="project-card-header">
-                        <div class="project-icon">
-                            <i class="fas fa-star-half-stroke"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Suryar2710" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="project-title">Customer Review Intelligence Platform</h3>
-                    <p class="project-description">
-                        Analyzed 12,500+ Amazon reviews across 1,300+ products and 650+ brands using NLP to uncover product-quality drivers across 8 dimensions. Built a RAG pipeline (FAISS + Llama 3) over 3,100+ semantic review chunks for evidence-backed recommendations.
-                    </p>
-                    <div class="project-highlights">
-                        <span class="highlight"><i class="fas fa-comments"></i> 12.5K+ Reviews</span>
-                        <span class="highlight"><i class="fas fa-tags"></i> 8 Quality Dimensions</span>
-                        <span class="highlight"><i class="fas fa-magnifying-glass-chart"></i> Aspect Sentiment</span>
-                    </div>
-                    <div class="project-tech">
-                        <span>Python</span>
-                        <span>NLP</span>
-                        <span>FAISS</span>
-                        <span>Llama 3</span>
-                        <span>FastAPI</span>
-                        <span>Recharts</span>
-                    </div>
-                </div>
-
-                <!-- Project 4 -->
-                <div class="project-card reveal">
-                    <div class="project-card-header">
-                        <div class="project-icon">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Suryar2710" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="project-title">Executive Business Performance Dashboard</h3>
-                    <p class="project-description">
-                        Cut executive report-prep time ~60% by building 6 interactive Tableau dashboards tracking 18+ KPIs across a 1M+ record transactional dataset. Performed RFM/cohort analysis to identify high-value and at-risk customer segments.
-                    </p>
-                    <div class="project-highlights">
-                        <span class="highlight"><i class="fas fa-tachometer-alt"></i> 18+ KPIs</span>
-                        <span class="highlight"><i class="fas fa-users"></i> 150K+ Customers</span>
-                        <span class="highlight"><i class="fas fa-clock"></i> 60% Time Saved</span>
-                    </div>
-                    <div class="project-tech">
-                        <span>Tableau</span>
-                        <span>SQL</span>
-                        <span>PostgreSQL</span>
-                        <span>RFM Analysis</span>
-                        <span>Cohort Analysis</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="section skills" id="skills">
-        <div class="container">
-            <h2 class="section-title reveal">
-                <span class="title-number">04.</span> Technical Arsenal
-            </h2>
-            <div class="skills-grid">
-                <div class="skill-category reveal">
-                    <div class="skill-category-header">
-                        <i class="fas fa-code"></i>
-                        <h3>Programming & Data</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item"><span class="skill-dot"></span>Python (Pandas, NumPy, SciPy, Matplotlib)</div>
-                        <div class="skill-item"><span class="skill-dot"></span>SQL (Joins, CTEs, Window Functions)</div>
-                        <div class="skill-item"><span class="skill-dot"></span>C++</div>
-                        <div class="skill-item"><span class="skill-dot"></span>PostgreSQL</div>
-                        <div class="skill-item"><span class="skill-dot"></span>MySQL</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Snowflake</div>
-                    </div>
-                </div>
-
-                <div class="skill-category reveal">
-                    <div class="skill-category-header">
-                        <i class="fas fa-brain"></i>
-                        <h3>ML & Statistics</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item"><span class="skill-dot"></span>Statistical/Predictive Modeling</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Hypothesis Testing & A/B Testing</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Feature Engineering</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Time Series Forecasting (Prophet)</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Deep Learning (CNNs, ResNet50, VGG16)</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Clustering (k-NN, K-Means, GMM)</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Scikit-learn</div>
-                        <div class="skill-item"><span class="skill-dot"></span>PyTorch</div>
-                        <div class="skill-item"><span class="skill-dot"></span>TensorFlow/Keras</div>
-                    </div>
-                </div>
-
-                <div class="skill-category reveal">
-                    <div class="skill-category-header">
-                        <i class="fas fa-robot"></i>
-                        <h3>NLP & LLMs</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item"><span class="skill-dot"></span>RAG Pipelines</div>
-                        <div class="skill-item"><span class="skill-dot"></span>LangChain</div>
-                        <div class="skill-item"><span class="skill-dot"></span>LangGraph</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Vector Search (FAISS)</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Prompt & Context Engineering</div>
-                        <div class="skill-item"><span class="skill-dot"></span>SQL Agents</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Sentiment Analysis</div>
-                    </div>
-                </div>
-
-                <div class="skill-category reveal">
-                    <div class="skill-category-header">
-                        <i class="fas fa-gears"></i>
-                        <h3>Data Engineering</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item"><span class="skill-dot"></span>ETL Pipelines</div>
-                        <div class="skill-item"><span class="skill-dot"></span>dbt</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Docker</div>
-                        <div class="skill-item"><span class="skill-dot"></span>CI/CD</div>
-                        <div class="skill-item"><span class="skill-dot"></span>AWS (ECS Fargate, ALB, S3, IAM)</div>
-                        <div class="skill-item"><span class="skill-dot"></span>FastAPI</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Git & GitHub Actions</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Great Expectations</div>
-                    </div>
-                </div>
-
-                <div class="skill-category reveal">
-                    <div class="skill-category-header">
-                        <i class="fas fa-chart-pie"></i>
-                        <h3>Analytics & BI</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item"><span class="skill-dot"></span>Product Analytics</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Customer Segmentation</div>
-                        <div class="skill-item"><span class="skill-dot"></span>KPI Reporting</div>
-                        <div class="skill-item"><span class="skill-dot"></span>EDA</div>
-                        <div class="skill-item"><span class="skill-dot"></span>RFM/Cohort Analysis</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Root Cause Analysis</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Data Modeling</div>
-                    </div>
-                </div>
-
-                <div class="skill-category reveal">
-                    <div class="skill-category-header">
-                        <i class="fas fa-display"></i>
-                        <h3>Visualization & Reporting</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item"><span class="skill-dot"></span>Power BI</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Tableau</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Streamlit</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Recharts</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Excel</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Dashboard Development</div>
-                        <div class="skill-item"><span class="skill-dot"></span>Executive Reporting</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="section contact" id="contact">
-        <div class="container">
-            <h2 class="section-title reveal">
-                <span class="title-number">05.</span> Let's Connect
-            </h2>
-            <div class="contact-content reveal">
-                <p class="contact-text">
-                    I'm currently looking for opportunities in Data Science, Analytics Engineering, and Business Intelligence. Whether you have a question, want to discuss a project, or just want to say hi, my inbox is always open.
-                </p>
-                <div class="contact-cards">
-                    <a href="mailto:suryatejarg@gmail.com" class="contact-card">
-                        <i class="fas fa-envelope"></i>
-                        <span class="contact-card-label">Email</span>
-                        <span class="contact-card-value">suryatejarg@gmail.com</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/gnana-surya-teja-reddy/" target="_blank" class="contact-card">
-                        <i class="fab fa-linkedin"></i>
-                        <span class="contact-card-label">LinkedIn</span>
-                        <span class="contact-card-value">gnana-surya-teja-reddy</span>
-                    </a>
-                    <a href="tel:+12272412354" class="contact-card">
-                        <i class="fas fa-phone"></i>
-                        <span class="contact-card-label">Phone</span>
-                        <span class="contact-card-value">(227) 241-2354</span>
-                    </a>
-                    <a href="https://github.com/Suryar2710" target="_blank" class="contact-card">
-                        <i class="fab fa-github"></i>
-                        <span class="contact-card-label">GitHub</span>
-                        <span class="contact-card-value">Suryar2710</span>
-                    </a>
-                </div>
-                <a href="mailto:suryatejarg@gmail.com" class="btn btn-primary btn-large">
-                    <span>Say Hello</span>
-                    <i class="fas fa-paper-plane"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <p>Designed & Built by <strong>Gnana Surya Teja Reddy</strong></p>
-            <div class="footer-links">
-                <a href="https://github.com/Suryar2710" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/gnana-surya-teja-reddy/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="mailto:suryatejarg@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-            </div>
+        <div class="wrap">
+            <span>© <span id="year">2026</span> Gnana Surya Teja Reddy</span>
+            <a href="#top">Back to top <i class="fas fa-arrow-up"></i></a>
         </div>
     </footer>
 
