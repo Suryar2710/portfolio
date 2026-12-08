@@ -253,6 +253,7 @@ b { font-weight: 600; color: var(--text); }
 .tl-item { position: relative; }
 .tl-dot { position: absolute; left: -40px; top: 34px; width: 15px; height: 15px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 0 5px var(--bg); }
 .tl-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.tl-head .badge { margin-bottom: 10px; }
 .tl-head h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.15; }
 .tl-co { color: var(--text); font-size: 15.5px; }
 .tl-co span { color: var(--muted); }
