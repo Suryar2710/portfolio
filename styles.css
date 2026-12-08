@@ -240,7 +240,7 @@ b { font-weight: 600; color: var(--text); }
 .bff { opacity: 0; display: inline-block; transform: translateY(10px); transition: opacity 0.7s ease 1.2s, transform 0.7s ease 1.2s; background: linear-gradient(100deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .gi.in .bff { opacity: 1; transform: none; }
 .gi-sub { position: relative; color: var(--muted); max-width: 640px; }
-.gi-grid { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 36px; }
+.gi-grid { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 32px; }
 .gi-grid li { display: flex; gap: 16px; padding: 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); transition: 0.3s; }
 .gi-grid li:hover { border-color: var(--border-hi); transform: translateY(-3px); }
 .gi-grid i { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
